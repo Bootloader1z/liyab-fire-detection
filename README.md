@@ -41,6 +41,25 @@ An Arduino-based fire and smoke detection system that sends SMS alerts and makes
 
 ## How It Works
 
+```mermaid
+flowchart TD
+    A[System Start] --> B[Initialize LCD, Sensors, GSM]
+    B --> C[Read Smoke Level & Flame Status]
+    C --> D{Smoke > 250 OR Flame Detected?}
+    D -->|No| E[🟢 Safe State]
+    E --> F[Green LED ON / Red OFF / Buzzer OFF]
+    F --> C
+    D -->|Yes| G[🔴 Alarm State]
+    G --> H[Red LED ON / Buzzer ON]
+    H --> I{Cooldown Passed?}
+    I -->|Yes| J[📱 Send SMS Alert]
+    J --> K[📞 Auto-Dial Emergency Contact]
+    K --> C
+    I -->|No| C
+```
+
+### System Flow
+
 1. System continuously reads smoke level (analog) and flame status (digital)
 2. LCD displays real-time smoke level and system status
 3. If smoke exceeds threshold (250) OR flame is detected:
@@ -50,6 +69,24 @@ An Arduino-based fire and smoke detection system that sends SMS alerts and makes
    - Auto-dials emergency phone number
 4. When safe: green LED ON, red LED OFF, buzzer OFF
 5. 60-second cooldown prevents repeated SMS spam during sustained alarm
+
+## Circuit Diagram
+
+See full wiring schematic: [`docs/circuit-diagram.md`](docs/circuit-diagram.md)
+
+```
+    +----------+                +-------------+              +----------+
+    | MQ-2     |----A0-------->|             |----D6------->| RED LED  |
+    | Smoke    |               |             |----D4------->| GREEN LED|
+    +----------+               |   ARDUINO   |----D5------->| BUZZER   |
+    +----------+               |     UNO     |              +----------+
+    | IR Flame |----D2-------->|             |
+    | Sensor   |               |             |----D0/D1---->| SIM800L  |
+    +----------+               |             |              | GSM      |
+    +----------+               |             |              +----------+
+    | 16x2 LCD |<---I2C------->| A4/A5       |
+    +----------+               +-------------+
+```
 
 ## Libraries Required
 
