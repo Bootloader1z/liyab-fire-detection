@@ -1,0 +1,20 @@
+# Compiled files
+*.o
+*.elf
+*.hex
+*.bin
+
+# Build directories
+build/
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Zip libraries (users should install via Arduino Library Manager)
+*.zip
